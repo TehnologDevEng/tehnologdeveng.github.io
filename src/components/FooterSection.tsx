@@ -11,28 +11,22 @@ export function FooterSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
           {/* Col 1: Brand & bio */}
-          <div className="md:col-span-5 space-y-3">
-            <div className="flex items-center gap-2 text-white font-bold text-base">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400 font-mono text-xs border border-blue-500/30">
-                АН
-              </span>
-              <span>{authorData.name}</span>
+          <div className="md:col-span-5 space-y-2.5">
+            <div className="text-white font-bold text-base tracking-tight">
+              {authorData.name}
             </div>
             <p className="text-slate-400 max-w-md leading-relaxed">
-              Инженерные веб-инструменты для технологов нефтегазовой отрасли.
-              Расчёт режимов работы скважин УЭЦН, подбор оборудования и интеллектуальная диагностика телеметрии.
+              Инженерные веб-комплексы для технологов нефтегазовой отрасли: расчёт режимов работы
+              скважин УЭЦН, подбор оборудования по каталогу «Новые Технологии» 2026 и диагностика телеметрии.
             </p>
-            <div className="text-slate-500 font-mono text-[11px]">
-              Автономный статический режим · Без серверных зависимостей
-            </div>
           </div>
 
           {/* Col 2: Engineering links */}
           <div className="md:col-span-3 space-y-2.5">
-            <div className="font-mono font-semibold uppercase text-slate-300 text-xs tracking-wider">
-              Модули & Инструменты
+            <div className="font-semibold text-slate-200 text-xs">
+              Продукты
             </div>
-            <ul className="space-y-1.5">
+            <ul className="space-y-2">
               {productsList.map((p) => (
                 <li key={p.id}>
                   <a
@@ -46,7 +40,7 @@ export function FooterSection() {
                 </li>
               ))}
               <li>
-                <a href="#esp-ai-analyzer" className="hover:text-blue-400 transition-colors">
+                <a href="#ai-analyzer" className="hover:text-blue-400 transition-colors">
                   ESP AI ANALYZER
                 </a>
               </li>
@@ -55,38 +49,36 @@ export function FooterSection() {
 
           {/* Col 3: Contacts */}
           <div className="md:col-span-4 space-y-2.5">
-            <div className="font-mono font-semibold uppercase text-slate-300 text-xs tracking-wider">
+            <div className="font-semibold text-slate-200 text-xs">
               Контакты
             </div>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               <li>
                 <a
                   href={`mailto:${authorData.email}`}
                   className="inline-flex items-center gap-2 text-slate-300 hover:text-blue-400 transition-colors font-mono text-xs"
-                  title="Написать на электронную почту"
                 >
-                  <Mail className="h-3.5 w-3.5 text-blue-400 flex-shrink-0" />
+                  <Mail className="h-3.5 w-3.5 text-blue-400 shrink-0" />
                   <span>{authorData.email}</span>
                 </a>
               </li>
-
-              <li className="text-slate-500 font-mono text-[11px] pt-1 leading-relaxed">
-                По вопросам сотрудничества, внедрения в технологический процесс и доработки алгоритмов
+              <li className="text-slate-500 leading-relaxed">
+                По вопросам сотрудничества, внедрения на фонде и доработки расчётных модулей
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
+        <div className="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-slate-500">
             © {new Date().getFullYear()} {authorData.name} · Инженерные веб-разработки УЭЦН
           </div>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 rounded-md border border-slate-800 bg-slate-900 px-3 py-1 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer"
           >
             <span>Наверх</span>
             <ArrowUp className="h-3 w-3" />

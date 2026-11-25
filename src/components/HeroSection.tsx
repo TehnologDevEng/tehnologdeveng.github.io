@@ -1,102 +1,87 @@
-import { Activity, Layers, Mail, Play } from 'lucide-react';
-import { authorData } from '../data/engineeringData.ts';
+import { ArrowRight, Play } from 'lucide-react';
+import { authorData, metricsData } from '../data/engineeringData.ts';
+import { PreviewAppId } from '../types.ts';
 
 interface HeroSectionProps {
-  onOpenDemo?: () => void;
+  onOpenPreview: (appId: PreviewAppId) => void;
 }
 
-export function HeroSection({ onOpenDemo }: HeroSectionProps) {
+export function HeroSection({ onOpenPreview }: HeroSectionProps) {
   return (
-    <section className="relative pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-slate-800/80">
-      {/* Background ambient lighting */}
-      <div className="absolute top-0 left-1/4 -z-10 h-72 w-96 rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
-      <div className="absolute top-10 right-1/4 -z-10 h-64 w-80 rounded-full bg-cyan-600/10 blur-3xl pointer-events-none" />
+    <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-slate-800/80">
+      {/* Subtle ambient illumination */}
+      <div className="absolute top-0 left-1/4 -z-10 h-64 w-96 rounded-full bg-blue-600/8 blur-3xl pointer-events-none" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Header grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+          {/* Primary Editorial Focus */}
           <div className="lg:col-span-8">
-            {/* Tagline pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-950/40 px-3.5 py-1 text-xs font-mono font-medium text-blue-400 mb-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-pulse" />
-              <span>{authorData.name} · ИНЖЕНЕРНЫЕ РАЗРАБОТКИ</span>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-slate-400 mb-4">
+              <span className="text-blue-400 font-medium">{authorData.role}</span>
+              <span aria-hidden="true">·</span>
+              <span>{authorData.location}</span>
+              <span aria-hidden="true">·</span>
+              <span>Автономные веб-приложения без установки</span>
             </div>
 
-            {/* Main title */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.15] mb-4">
-              Инструменты для технолога <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">УЭЦН</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12] text-balance max-w-3xl mb-5">
+              Инженерные комплексы для технолога{' '}
+              <span className="text-blue-400">УЭЦН</span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed mb-6">
-              Веб-приложения для подбора оборудования, гидродинамического моделирования,
-              расчёта электрических режимов и автоматизации рутинных технологических операций.
-              Работают непосредственно в браузере, без установки и зависимостей.
+            <p className="text-base text-slate-300 max-w-2xl leading-relaxed">
+              Единая рабочая платформа для промысловых расчётов: 11-модульный инженерный калькулятор
+              с поддержкой ТМСП и режимов ПКВ, комплекс подбора и узлового анализа ESP EXPERT v10.4 PRO
+              на базе каталога «Новые Технологии» 2026 и направление AI-диагностики телеметрии.
             </p>
-
-            {/* Meta chips */}
-            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-400">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-900/90 border border-slate-800 px-2.5 py-1">
-                📍 {authorData.location}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-900/90 border border-slate-800 px-2.5 py-1">
-                ⚡ {authorData.role}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-900/90 border border-slate-800 px-2.5 py-1 font-mono text-slate-300">
-                <Mail className="h-3 w-3 text-blue-400" />
-                <a href={`mailto:${authorData.email}`} className="hover:text-blue-300 transition-colors">
-                  {authorData.email}
-                </a>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-blue-950/40 border border-blue-800/40 text-blue-300 px-2.5 py-1 font-mono">
-                ⚡ 100% Web & Offline
-              </span>
-            </div>
           </div>
 
-          {/* Status Badge & CTA Area */}
-          <div className="lg:col-span-4 flex flex-col lg:items-end justify-between self-stretch pt-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-950/60 px-4 py-1.5 text-xs font-semibold text-blue-300 shadow-inner">
-              <span className="h-2 w-2 rounded-full bg-blue-400 animate-ping" />
-              <span>Промышленный софт</span>
-            </div>
+          {/* Action Area */}
+          <div className="lg:col-span-4 flex flex-col lg:items-end justify-end gap-3">
+            <a
+              href="#products"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors whitespace-nowrap"
+            >
+              <span>Смотреть продукты и обновления</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
 
-            <div className="mt-4 lg:text-right">
-              <div className="text-sm font-semibold text-slate-200">
-                Автоматизация расчётов & AI-телеметрия
-              </div>
-              <div className="text-xs text-slate-400 mt-1">
-                Для промысловых инженеров, технологов и сервисных центров
-              </div>
-            </div>
-
-            {/* Fast Action Buttons */}
-            <div className="mt-6 flex flex-wrap lg:justify-end gap-2.5 w-full">
-              <a
-                href="#products"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-950 hover:bg-blue-500 transition-all"
-              >
-                <Layers className="h-4 w-4" />
-                <span>Каталог разработок</span>
-              </a>
+            <div className="flex flex-wrap lg:justify-end gap-2 w-full sm:w-auto">
               <button
                 type="button"
-                onClick={() => onOpenDemo?.()}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-500/60 bg-emerald-950/60 px-4 py-2.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-900/80 hover:text-emerald-200 transition-all shadow-md"
-                title="Запустить интерактивное демо калькулятора v4.0 PRO"
+                onClick={() => onOpenPreview('calc')}
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700/90 bg-[#101625] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-600 hover:bg-slate-800/80 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
               >
-                <Play className="h-4 w-4 text-emerald-400 fill-emerald-400/20" />
-                <span>Демо v4.0 PRO</span>
+                <Play className="h-3.5 w-3.5 text-blue-400" />
+                <span>Превью: Калькулятор</span>
               </button>
-              <a
-                href="#interactive-demo"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-800 hover:text-white transition-all"
+              <button
+                type="button"
+                onClick={() => onOpenPreview('esp')}
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700/90 bg-[#101625] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-600 hover:bg-slate-800/80 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
               >
-                <Activity className="h-4 w-4 text-blue-400" />
-                <span>Телеметрия скважины</span>
-              </a>
+                <Play className="h-3.5 w-3.5 text-emerald-400" />
+                <span>Превью: ESP EXPERT</span>
+              </button>
             </div>
           </div>
+        </div>
+
+        {/* Full-width 4-Column Tabular KPI Strip */}
+        <div className="mt-10 rounded-xl border border-slate-800/90 bg-[#0e1422] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-slate-800/80">
+          {metricsData.map((item, idx) => (
+            <div key={idx} className="px-5 py-4 sm:py-5">
+              <div className="font-mono text-2xl sm:text-3xl font-bold text-white tabular-nums tracking-tight">
+                {item.value}
+              </div>
+              <div className="text-sm font-semibold text-slate-200 mt-1">
+                {item.label}
+              </div>
+              <div className="text-xs text-slate-400 mt-0.5 leading-snug">
+                {item.sub}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -13,16 +13,16 @@ import { FooterSection } from './components/FooterSection.tsx';
 import { ModalDetail } from './components/ModalDetail.tsx';
 import { DemoCalculatorModal } from './components/DemoCalculatorModal.tsx';
 import { authorData } from './data/engineeringData.ts';
+import { PreviewAppId } from './types.ts';
 
 export default function App() {
-  // Modal states
+  // Specification modal state
   const [activeModalId, setActiveModalId] = useState<string | null>(null);
 
-  // Live Calculator Demo state
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
+  // Live App Preview modal state (supports both Calculator and ESP EXPERT)
+  const [previewApp, setPreviewApp] = useState<PreviewAppId | null>(null);
 
-  
-  // Contact copy state
+  // Contact copy feedback
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = () => {
@@ -33,49 +33,44 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0b0f19] text-[#f1f5f9] flex flex-col selection:bg-blue-600/30 selection:text-blue-200">
-      {/* Navigation */}
-      <HeaderNav onOpenDemo={() => setIsDemoOpen(true)} />
+      {/* Top Navigation */}
+      <HeaderNav onOpenPreview={(appId) => setPreviewApp(appId)} />
 
       {/* Main Content Sections */}
       <main className="flex-1">
-        {/* Hero & Metrics */}
-        <HeroSection 
-          
-          onOpenDemo={() => setIsDemoOpen(true)}
-        />
+        {/* Hero & Verified KPI Strip */}
+        <HeroSection onOpenPreview={(appId) => setPreviewApp(appId)} />
 
-        {/* Interactive Calculator & Telemetry Simulator */}
-        <InteractiveEngineeringWidget />
+        {/* Interactive Q-H Workbench & Telemetry Simulator */}
+        <InteractiveEngineeringWidget onOpenPreview={(appId) => setPreviewApp(appId)} />
 
-        {/* Products Grid & Author Sidebar */}
+        {/* Products (Calculator -> ESP EXPERT) & Author Sidebar */}
         <ProductsAndSidebar
           onOpenModal={(id) => setActiveModalId(id)}
-          
-          onOpenDemo={() => setIsDemoOpen(true)}
+          onOpenPreview={(appId) => setPreviewApp(appId)}
           onCopyEmail={handleCopyEmail}
           copiedEmail={copiedEmail}
         />
 
-        {/* ESP AI ANALYZER Deep Dive */}
+        {/* ESP AI ANALYZER (Last section as requested) */}
         <AiAnalyzerSection />
       </main>
 
       {/* Footer */}
       <FooterSection />
 
-      {/* Modals & Dialogs */}
+      {/* Specification & Methodology Modal */}
       <ModalDetail
         modalId={activeModalId}
         onClose={() => setActiveModalId(null)}
-        onOpenDemo={() => setIsDemoOpen(true)}
+        onOpenPreview={(appId) => setPreviewApp(appId)}
       />
 
-      
-
-      {/* Embedded Live Calculator Modal */}
+      {/* Unified Live App Preview Modal (Calculator & ESP EXPERT) */}
       <DemoCalculatorModal
-        isOpen={isDemoOpen}
-        onClose={() => setIsDemoOpen(false)}
+        activeApp={previewApp}
+        onChangeApp={(appId) => setPreviewApp(appId)}
+        onClose={() => setPreviewApp(null)}
       />
     </div>
   );

@@ -1,25 +1,36 @@
+export type PreviewAppId = 'calc' | 'esp';
+
+export interface ProductMetric {
+  label: string;
+  value: string;
+}
+
 export interface EngineeringProduct {
   id: string;
+  previewId: PreviewAppId;
   title: string;
   subtitle: string;
+  version: string;
+  updatedAt: string;
   status: string;
   description: string;
+  highlights: string[];
   features: string[];
+  metrics: ProductMetric[];
   tags: string[];
   externalUrl: string;
   modalId: string;
-  badge?: string;
-  imageSrc?: string;
-  imageCaption?: string;
 }
 
 export interface ModalContent {
   id: string;
+  previewId?: PreviewAppId;
   title: string;
   subtitle?: string;
   externalUrl?: string;
   externalUrlText?: string;
   description: string;
+  highlights?: string[];
   features: string[];
   imageSrc?: string;
   imageCaption?: string;
@@ -35,6 +46,7 @@ export interface ModalContent {
 export interface TelemetrySample {
   id: string;
   wellName: string;
+  cluster: string;
   status: 'normal' | 'warning' | 'danger';
   frequency: number; // Hz
   current: number; // A
