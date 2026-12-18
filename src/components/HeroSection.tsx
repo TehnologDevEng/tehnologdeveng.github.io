@@ -21,7 +21,7 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
               <span aria-hidden="true">·</span>
               <span>{authorData.location}</span>
               <span aria-hidden="true">·</span>
-              <span>Автономные веб-приложения без установки</span>
+              <span>Обновлено в декабре 2026</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12] text-balance max-w-3xl mb-5">
@@ -30,9 +30,9 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
             </h1>
 
             <p className="text-base text-slate-300 max-w-2xl leading-relaxed">
-              Единая рабочая платформа для промысловых расчётов: 11-модульный инженерный калькулятор
-              с поддержкой ТМСП и режимов ПКВ, комплекс подбора и узлового анализа ESP EXPERT v10.4 PRO
-              на базе каталога «Новые Технологии» 2026 и направление AI-диагностики телеметрии.
+              Единая рабочая платформа для промысловых расчётов: 12-модульный инженерный калькулятор
+              с расчётом ЧРП (Fmax), обновлённым ПКВ и ТМСП, комплекс подбора ESP EXPERT v10.4 PRO
+              (каталог «Новые Технологии» 2026) и интерактивный каталог нефтепогружного оборудования.
             </p>
           </div>
 
@@ -42,7 +42,7 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
               href="#products"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors whitespace-nowrap"
             >
-              <span>Смотреть продукты и обновления</span>
+              <span>Продукты и обновления</span>
               <ArrowRight className="h-4 w-4" />
             </a>
 
@@ -50,18 +50,26 @@ export function HeroSection({ onOpenPreview }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={() => onOpenPreview('calc')}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700/90 bg-[#101625] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-600 hover:bg-slate-800/80 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700/90 bg-[#101625] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-slate-600 hover:bg-slate-800/80 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Play className="h-3.5 w-3.5 text-blue-400" />
-                <span>Превью: Калькулятор</span>
+                <span>Калькулятор</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenPreview('esp')}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700/90 bg-[#101625] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-600 hover:bg-slate-800/80 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700/90 bg-[#101625] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-slate-600 hover:bg-slate-800/80 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Play className="h-3.5 w-3.5 text-emerald-400" />
-                <span>Превью: ESP EXPERT</span>
+                <span>ESP EXPERT</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenPreview('catalog')}
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700/90 bg-[#101625] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-slate-600 hover:bg-slate-800/80 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <Play className="h-3.5 w-3.5 text-amber-400" />
+                <span>Каталог</span>
               </button>
             </div>
           </div>

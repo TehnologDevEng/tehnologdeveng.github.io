@@ -6,7 +6,7 @@ export function AiAnalyzerSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl mb-10">
           <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-2">
-            <span className="text-slate-300 font-semibold">03.</span>
+            <span className="text-slate-300 font-semibold">04.</span>
             <span className="text-amber-400">R&amp;D · В разработке</span>
             <span aria-hidden="true">·</span>
             <span>Следующий этап развития платформы</span>

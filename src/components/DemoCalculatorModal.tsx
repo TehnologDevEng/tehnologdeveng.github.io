@@ -7,6 +7,7 @@ import {
   ExternalLink,
   Calculator,
   Cog,
+  BookOpen,
 } from 'lucide-react';
 import { PreviewAppId } from '../types.ts';
 
@@ -22,15 +23,21 @@ const APP_CONFIG: Record<
 > = {
   calc: {
     title: 'Инженерный калькулятор технолога УЭЦН',
-    shortLabel: 'Калькулятор (11 модулей)',
+    shortLabel: 'Калькулятор (12 мод.)',
     url: 'https://tehnologdeveng.github.io/engineering-calculator/',
-    subtitle: 'Схема и ТМСП · Приток и газ · Напор и ПЭД · НКТ и глушение · СУ/ТМПН · ПКВ · Штуцер',
+    subtitle: 'ТМСП · НКТ и СУ/ТМПН · Запас напора · Расчёт ЧРП (Fmax) · Режим ПКВ (3 режима) · Штуцер · Q-H',
   },
   esp: {
     title: 'ESP EXPERT v10.4 PRO',
-    shortLabel: 'ESP EXPERT v10.4 PRO',
+    shortLabel: 'ESP EXPERT v10.4',
     url: 'https://tehnologdeveng.github.io/ESP/',
     subtitle: 'Каталог НТ 2026 (78 насосов, 61 ПЭД/ВПЭД) · Подбор УЭЦН и узловой анализ ЧРП · Кабель + MLE',
+  },
+  catalog: {
+    title: 'УЭЦН Каталог — Нефтепогружное оборудование',
+    shortLabel: 'УЭЦН Каталог',
+    url: 'https://tehnologdeveng.github.io/catalog/',
+    subtitle: '24 серии в 5 категориях · ЭЦН 2А–7А · ПЭД/ПВД · Гидрозащита · Инновации · Конструктор спецификации',
   },
 };
 
@@ -92,7 +99,7 @@ export function DemoCalculatorModal({
         <div className="flex flex-wrap items-center justify-between border-b border-slate-800 bg-[#0d1322] px-4 py-2.5 gap-3 shrink-0">
           {/* App Switcher */}
           <div className="flex items-center gap-3 min-w-0">
-            <div className="inline-flex rounded-lg bg-[#080c15] border border-slate-800 p-0.5 shrink-0">
+            <div className="inline-flex rounded-lg bg-[#080c15] border border-slate-800 p-0.5 shrink-0 overflow-x-auto max-w-full">
               <button
                 type="button"
                 onClick={() => onChangeApp('calc')}
@@ -116,6 +123,18 @@ export function DemoCalculatorModal({
               >
                 <Cog className="h-3.5 w-3.5" />
                 <span>{APP_CONFIG.esp.shortLabel}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeApp('catalog')}
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  activeApp === 'catalog'
+                    ? 'bg-blue-600 text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>{APP_CONFIG.catalog.shortLabel}</span>
               </button>
             </div>
 

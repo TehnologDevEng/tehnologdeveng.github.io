@@ -1,4 +1,4 @@
-export type PreviewAppId = 'calc' | 'esp';
+export type PreviewAppId = 'calc' | 'esp' | 'catalog';
 
 export interface ProductMetric {
   label: string;

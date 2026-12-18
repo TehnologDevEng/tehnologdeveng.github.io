@@ -7,6 +7,7 @@ import {
   Copy,
   Calculator,
   Cog,
+  BookOpen,
   ArrowUpRight,
 } from 'lucide-react';
 import { productsList, authorData } from '../data/engineeringData.ts';
@@ -25,6 +26,12 @@ export function ProductsAndSidebar({
   onCopyEmail,
   copiedEmail,
 }: ProductsAndSidebarProps) {
+  const renderProductIcon = (previewId: PreviewAppId) => {
+    if (previewId === 'calc') return <Calculator className="h-5 w-5" />;
+    if (previewId === 'esp') return <Cog className="h-5 w-5" />;
+    return <BookOpen className="h-5 w-5" />;
+  };
+
   return (
     <section id="products" className="py-12 sm:py-16 border-b border-slate-800/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -39,7 +46,7 @@ export function ProductsAndSidebar({
                 Продукты и последние обновления
               </h2>
               <p className="text-sm text-slate-400 mt-1">
-                Сначала инженерный калькулятор для ежедневных расчётов, затем комплекс подбора и эксплуатации УЭЦН.
+                Инженерный калькулятор (12 модулей), комплекс подбора ESP EXPERT v10.4 PRO и интерактивный каталог оборудования.
               </p>
             </div>
 
@@ -72,11 +79,7 @@ export function ProductsAndSidebar({
 
                     <div className="flex items-start gap-3.5">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0b0f19] border border-slate-800 text-blue-400 mt-0.5">
-                        {product.id === 'calc-module' ? (
-                          <Calculator className="h-5 w-5" />
-                        ) : (
-                          <Cog className="h-5 w-5" />
-                        )}
+                        {renderProductIcon(product.previewId)}
                       </div>
                       <div className="min-w-0">
                         <h3 className="text-xl font-bold text-white tracking-tight">
@@ -93,7 +96,7 @@ export function ProductsAndSidebar({
                     </p>
                   </div>
 
-                  {/* Release Highlights ("Что нового") */}
+                  {/* Release Highlights */}
                   <div className="px-6 py-4 bg-[#0c111e] border-b border-slate-800/80">
                     <div className="text-xs font-semibold text-blue-400 mb-2.5">
                       Что нового в последних обновлениях
@@ -111,7 +114,7 @@ export function ProductsAndSidebar({
                   {/* Core Capabilities Grid */}
                   <div className="p-6">
                     <div className="text-xs font-semibold text-slate-400 mb-3">
-                      Ключевые расчётные модули
+                      Ключевые расчётные модули и возможности
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
                       {product.features.map((feat, fIdx) => (
@@ -205,7 +208,7 @@ export function ProductsAndSidebar({
                 </ul>
               </div>
 
-              {/* Tech Stack (clean unboxed text list) */}
+              {/* Tech Stack */}
               <div className="py-5 border-b border-slate-800/80">
                 <h4 className="text-xs font-semibold text-slate-400 mb-2">
                   Технологический стек
@@ -259,9 +262,8 @@ export function ProductsAndSidebar({
                 Автономная работа и обмен JSON
               </h4>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Оба комплекса работают полностью в браузере без серверных запросов, сохраняют
-                базы скважин локально и поддерживают обмен проектами через JSON-файлы и печать
-                технических карт в A4 / PDF.
+                Все комплексы работают полностью в браузере без серверных запросов, сохраняют
+                базы скважин и спецификации локально, поддерживают обмен через JSON и печать в A4 / PDF.
               </p>
             </div>
           </aside>
