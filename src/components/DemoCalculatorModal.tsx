@@ -24,14 +24,14 @@ const APP_CONFIG: Record<
   calc: {
     title: 'Инженерный калькулятор технолога УЭЦН',
     shortLabel: 'Калькулятор (12 мод.)',
-    url: 'https://tehnologdeveng.github.io/engineering-calculator/',
+    url: 'https://esp-expert.onrender.com/calc/',
     subtitle: 'ТМСП · НКТ и СУ/ТМПН · Запас напора · Расчёт ЧРП (Fmax) · Режим ПКВ (3 режима) · Штуцер · Q-H',
   },
   esp: {
-    title: 'ESP EXPERT v10.4 PRO',
-    shortLabel: 'ESP EXPERT v10.4',
-    url: 'https://tehnologdeveng.github.io/ESP/',
-    subtitle: 'Каталог НТ 2026 (78 насосов, 61 ПЭД/ВПЭД) · Подбор УЭЦН и узловой анализ ЧРП · Кабель + MLE',
+    title: 'ESP EXPERT v10.5 PRO',
+    shortLabel: 'ESP EXPERT v10.5',
+    url: 'https://esp-expert.onrender.com/',
+    subtitle: 'Каталог НТ 2026 · Фиксация Z · ПКВ · Водозабор и КНС ППД (до 300 атм) · 2×ПЭД Тандем · PDF 2 стр.',
   },
   catalog: {
     title: 'УЭЦН Каталог — Нефтепогружное оборудование',
